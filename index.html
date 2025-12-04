@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Garbage Reporter + Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container" id="userPanel">
+
+    <div class="menuBtn" onclick="toggleMenu()">⋮</div>
+    <div class="menuBox" id="menuBox">
+        <div class="menuItem" onclick="openSupport()">📞 Customer Support</div>
+        <div class="menuItem" onclick="openAdmin()">🔐 Admin Login</div>
+        <div class="menuItem" onclick="trackReport()">📍 Track Your Report</div>
+    </div>
+
+    <!-- Vertical scrolling helpline -->
+    <div class="marqueeBox">
+        <span>🏢 Toll-Free Nagar Nigam Helpline: 1533  |  🚮 Swachh Bharat Abhiyan | Report Garbage Instantly</span>
+    </div>
+
+    <h2>Garbage Reporting System</h2>
+    <p>Take a picture & report garbage instantly</p>
+
+    <video id="camera" autoplay playsinline></video>
+    <button onclick="switchCamera()">🔄 Switch Camera</button>
+    <button onclick="capturePhoto()">📸 Capture Photo</button>
+    <img id="capturedImage" style="display:none;">
+    
+    <div class="location-box" id="locationText">Fetching location...</div>
+    <button onclick="sendReport()">📤 Send Report</button>
+</div>
+
+<!-- Customer Support -->
+<div class="container" id="supportPage" style="display:none; text-align:left;">
+    <h2>📞 Customer Support</h2>
+    <p><b>Nagar Panchayat Bakshi Ka Talab</b><br>नगर पंचायत बक्शी का तालाब</p>
+    <p><b>Contact Numbers:</b><br>
+        • श्रीमती संध्या मिश्रा (अधिशासी अधिकारी): 8189078270<br>
+        • श्री गणेश रावत (अध्यक्ष महोदय): 9336472490
+    </p>
+    <p><b>Email:</b> npbkt.200@gmail.com</p>
+    <button onclick="backHome()">⬅ Back</button>
+</div>
+
+<!-- Admin Login -->
+<div class="container" id="adminLogin" style="display:none;">
+    <h2>Admin Login</h2>
+    <input id="adminPass" type="password" placeholder="Enter Admin Password">
+    <button onclick="loginAdmin()">Login</button>
+    <button onclick="backHome()">⬅ Back</button>
+</div>
+
+<!-- Admin Panel -->
+<div class="container" id="adminPanel" style="display:none;">
+    <h2>Admin Dashboard</h2>
+    <p>All User Reports:</p>
+    <div id="reportList"></div>
+    <button onclick="logoutAdmin()">Logout</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

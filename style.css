@@ -1,0 +1,83 @@
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    background-image:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80');
+    background-size:cover;
+    background-position:center;
+    background-blend-mode: overlay;
+}
+.container{
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(12px);
+    padding:25px;
+    border-radius:16px;
+    width:100%;
+    max-width:420px;
+    text-align:center;
+    color:#fff;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    border:1px solid rgba(255,255,255,0.3);
+    position:relative;
+}
+button{
+    margin-top:10px;
+    padding:12px 22px;
+    font-size:16px;
+    background:#ffffff;
+    color:#1d88ff;
+    border:none;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    width:90%;
+    max-width:300px;
+    transition:0.3s;
+}
+button:hover{background:#e8f1ff; transform:scale(1.05);}
+#camera,#capturedImage{
+    width:100%;max-width:350px;border-radius:12px;margin-top:15px;
+    border:2px solid rgba(255,255,255,0.5);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+.location-box{
+    margin-top:15px;padding:10px;
+    background:rgba(255,255,255,0.25);
+    border-radius:10px;font-size:15px;
+    margin-bottom:20px;
+}
+/* 3-dot menu */
+.menuBtn{position:absolute; left:10px; top:10px; font-size:26px; cursor:pointer;}
+.menuBox{position:absolute; left:10px; top:50px; background:white; color:black; padding:10px; border-radius:10px; width:220px; display:none; box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+.menuItem{padding:8px; border-bottom:1px solid #ddd; cursor:pointer;}
+.menuItem:hover{background:#f1f1f1;}
+
+/* Vertical scrolling helpline */
+.marqueeBox{
+    width:100%;
+    height:50px;
+    overflow:hidden;
+    margin-bottom:15px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.25);
+    position:relative;
+}
+.marqueeBox span{
+    display:block;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:100%;
+    font-weight:700;
+    color:black;
+    animation:verticalScroll 10s linear infinite;
+}
+@keyframes verticalScroll{
+    0%{top:100%;}
+    100%{top:-100%;}
+}
